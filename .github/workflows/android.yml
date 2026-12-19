@@ -17,7 +17,7 @@ jobs:
       - name: Storage permission for Android 9 and older
         run: sed -i 's#<application#<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>\n    <application#' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
-      - run: chmod +x android/gradlew && ./gradlew assembleDebug
+      - run: chmod +x gradlew && ./gradlew assembleDebug
         working-directory: android
       - uses: actions/upload-artifact@v4
         with:

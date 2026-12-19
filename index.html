@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<title>PDF Studio</title><link rel="stylesheet" href="/src/style.css"></head>
+<body>
+<button id="lamp" aria-label="Toggle light"><i></i><b></b><small>Tap the Light</small></button>
+<button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+
+<nav id="menu">
+  <div class="mh">PDF Studio</div>
+  <button class="mi" id="m-open">Open PDF</button>
+  <button class="mi" id="merge">Merge PDF</button>
+  <button class="mi" id="imgs">Images to PDF</button>
+  <button class="mi" id="blank">Blank PDF</button>
+  <button class="mi" data-act="pages">Manage Pages</button>
+  <button class="mi acc" data-acc="sub1">PDF Editor <em>›</em></button>
+  <div class="sub" id="sub1">
+    <button class="mi" data-pick="edit">Edit Text</button>
+    <button class="mi" data-pick="text">Add Text</button>
+    <button class="mi" data-pick="erase">Erase Area</button>
+    <button class="mi" data-pick="sign">Sign</button>
+    <button class="mi" data-pick="draw">Draw</button>
+    <button class="mi" data-pick="hl">Highlight</button>
+    <button class="mi" data-pick="box">Box</button>
+    <button class="mi" data-pick="pic">Image</button>
+    <button class="mi" data-pick="move">Move &amp; Resize</button>
+    <button class="mi gt" data-pick="all">Everything at Once</button>
+  </div>
+  <button class="mi acc" data-acc="sub2">Tools <em>›</em></button>
+  <div class="sub" id="sub2">
+    <button class="mi" data-act="watermark">Watermark</button>
+    <button class="mi" data-act="pagenums">Page Numbers</button>
+    <button class="mi" data-act="reverse">Reverse Pages</button>
+    <button class="mi" data-act="split">Split PDF</button>
+    <button class="mi" data-act="find">Find Text</button>
+    <button class="mi" data-act="copytext">Copy All Text</button>
+    <button class="mi" data-act="exportimg">Export as Images</button>
+    <button class="mi" data-act="info">Document Info</button>
+    <button class="mi" id="compress">Reduce Size</button>
+  </div>
+  <div class="sep"></div>
+  <button class="mi" id="save">Save to Phone</button>
+  <button class="mi" id="share">Save as / Share</button>
+</nav>
+
+<div id="empty"><div><h1>PDF Studio</h1><p>Tap the Light to Begin</p></div></div>
+<main><div id="stage"><canvas id="cv"></canvas><div id="ov"></div><div id="pv"></div></div></main>
+
+<section id="pm">
+  <div class="pmh"><b>Pages</b><span id="pmcount"></span><button class="chip" id="pmdone">Done</button></div>
+  <div class="row" id="pmsel">
+    <button class="chip" data-sel="all">Select All</button><button class="chip" data-sel="none">None</button>
+    <button class="chip" data-sel="odd">Odd</button><button class="chip" data-sel="even">Even</button>
+    <button class="chip" data-sel="inv">Invert</button><button class="chip" data-sel="range">Range</button>
+  </div>
+  <div id="pmgrid"></div>
+  <div class="row" id="pmact">
+    <button class="chip" data-pa="del">Delete</button><button class="chip" data-pa="ext">Extract</button>
+    <button class="chip" data-pa="rl">Rotate Left</button><button class="chip" data-pa="rr">Rotate Right</button>
+    <button class="chip" data-pa="dup">Duplicate</button><button class="chip" data-pa="ml">Move Earlier</button>
+    <button class="chip" data-pa="mr">Move Later</button><button class="chip" data-pa="rev">Reverse All</button>
+  </div>
+</section>
+
+<div id="upload">
+  <h3>Upload a PDF to Edit</h3><p>Choose the file you want to work on.</p>
+  <button class="gold" id="open">Choose PDF</button>
+  <button class="ghost" id="upclose">Not Now</button>
+</div>
+
+<div id="dock">
+  <button id="grab" aria-label="More options"></button>
+  <div id="panel"><div class="grid">
+    <div class="style">
+      <span class="dots">
+        <button class="dot on" data-c="#111111" style="background:#111111"></button>
+        <button class="dot" data-c="#1d4ed8" style="background:#1d4ed8"></button>
+        <button class="dot" data-c="#dc2626" style="background:#dc2626"></button>
+        <button class="dot" data-c="#15803d" style="background:#15803d"></button>
+        <button class="dot" data-c="#b8860b" style="background:#b8860b"></button>
+      </span>
+      <span class="sz"><button class="chip" id="szm">−</button><b id="szv">14</b><button class="chip" id="szp">+</button></span>
+    </div>
+    <button class="chip" data-tool="move">Move &amp; Resize</button>
+    <button class="chip" data-tool="delete">Remove Item</button>
+    <button class="chip" id="newsig">New Signature</button>
+    <button class="chip" id="delpage">Delete Page</button>
+    <button class="chip" id="zout">Zoom −</button>
+    <button class="chip" id="zin">Zoom +</button>
+  </div></div>
+  <div class="row">
+    <span class="pager"><button class="chip" id="prev">◀</button><b id="pg">–</b><button class="chip" id="next">▶</button></span>
+    <button class="chip" id="undo">Undo</button><button class="chip" id="redo">Redo</button>
+    <span id="tools"></span>
+    <button class="chip" data-pick="all">Edit Tools</button>
+  </div>
+</div>
+
+<dialog id="sigdlg"><p>Draw Your Signature</p><canvas id="sigcv" width="400" height="160"></canvas>
+  <div class="dlgbtns"><button class="chip" id="sigclear">Clear</button><button class="chip" id="sigcancel">Cancel</button><button class="gold" id="sigok">Use</button></div></dialog>
+<input type="file" id="f-open" accept="application/pdf" hidden>
+<input type="file" id="f-merge" accept="application/pdf" multiple hidden>
+<input type="file" id="f-imgs" accept="image/png,image/jpeg" multiple hidden>
+<input type="file" id="f-pic" accept="image/png,image/jpeg" hidden>
+<script type="module" src="/src/main.js"></script>
+</body></html>
